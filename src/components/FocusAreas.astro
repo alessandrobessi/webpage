@@ -1,0 +1,34 @@
+---
+const areas = [
+  'AI systems and applied machine learning',
+  'Infrastructure and cloud systems',
+  'Human behavior, decision-making, and organizational tools',
+  'Research-informed product thinking',
+];
+---
+
+<section id="focus">
+  <h2>Focus</h2>
+  <ul>
+    {areas.map((area) => <li>{area}</li>)}
+  </ul>
+</section>
+
+<style>
+  section {
+    margin-bottom: 4rem;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  li {
+    font-size: 1rem;
+    line-height: 1.5;
+    padding-left: 1rem;
+    border-left: 2px solid var(--accent);
+  }
+</style>
