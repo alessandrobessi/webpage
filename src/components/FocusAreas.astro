@@ -7,7 +7,7 @@ const areas = [
 ];
 ---
 
-<section id="focus">
+<section id="focus" class="section">
   <h2>Focus</h2>
   <ul>
     {areas.map((area) => <li>{area}</li>)}
@@ -15,20 +15,22 @@ const areas = [
 </section>
 
 <style>
-  section {
-    margin-bottom: 4rem;
+  .section {
+    padding-top: var(--space-lg);
+    padding-bottom: var(--space-lg);
+    border-top: 1px solid var(--border-light);
   }
 
   ul {
     display: flex;
     flex-direction: column;
-    gap: 0.875rem;
+    gap: var(--space-sm);
   }
 
   li {
     font-size: 1rem;
     line-height: 1.5;
-    padding-left: 1rem;
+    padding-left: var(--space-md);
     border-left: 2px solid var(--accent);
   }
 </style>

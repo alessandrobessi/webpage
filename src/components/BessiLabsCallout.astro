@@ -1,45 +1,71 @@
 ---
 ---
 
-<section id="labs">
+<section id="labs" class="section">
+  <h2>Bessi Labs</h2>
   <div class="callout">
-    <h2>Bessi Labs</h2>
-    <p>
+    <span class="callout__label mono">The laboratory</span>
+    <p class="callout__text muted">
       A public laboratory for computation, perception, strategy, sound, discipline,
       and the inner architecture of mastery.
     </p>
-    <a href="https://bessilabs.com" target="_blank" rel="noopener noreferrer" class="callout-link">
-      → bessilabs.com
+    <a href="https://bessilabs.com" target="_blank" rel="noopener noreferrer" class="callout__link mono">
+      bessilabs.com →
     </a>
   </div>
 </section>
 
 <style>
-  section {
-    margin-bottom: 4rem;
+  .section {
+    padding-top: var(--space-lg);
+    padding-bottom: var(--space-lg);
+    border-top: 1px solid var(--border-light);
   }
 
   .callout {
+    position: relative;
+    overflow: hidden;
     border: 1px solid var(--border);
-    padding: 2rem 2.25rem;
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    background-color: var(--bg-alt);
   }
 
-  .callout h2 {
-    margin-bottom: 1rem;
+  .callout::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 28px 28px 0;
+    border-color: transparent var(--accent) transparent transparent;
+  }
+
+  .callout__label {
     display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: var(--space-sm);
   }
 
-  .callout h2::after {
-    display: none;
+  .callout__text {
+    margin-bottom: var(--space-md);
   }
 
-  .callout p {
-    color: var(--muted);
-    margin-bottom: 1.5rem;
+  .callout__link {
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    color: var(--accent-dark);
+    text-decoration: none;
   }
 
-  .callout-link {
-    font-size: 0.9rem;
-    font-weight: 500;
+  .callout__link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 </style>

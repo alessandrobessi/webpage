@@ -1,57 +1,89 @@
 ---
+const links = [
+  { label: 'Bessi Labs', href: 'https://bessilabs.com' },
+  { label: 'GitHub', href: 'https://github.com/alessandrobessi/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alessandrobessi/' },
+  { label: 'Scholar', href: 'https://scholar.google.com/citations?user=4QiUu3AAAAAJ' },
+];
 ---
 
-<section class="hero">
-  <h1>Alessandro Bessi</h1>
-  <p class="tagline">I work at the intersection of AI, infrastructure, and human decision-making.</p>
-  <p class="description">
+<section class="hero container">
+  <h1 class="hero__name">Alessandro Bessi</h1>
+  <p class="hero__tagline">I work at the intersection of AI, infrastructure, and human decision-making.</p>
+  <p class="hero__description muted">
     Data scientist and AI engineer with a PhD background in the study of complex social systems.
     I build systems that turn messy real-world dynamics into something observable, usable, and improvable.
   </p>
-  <nav class="links" aria-label="Primary links">
-    <a href="https://bessilabs.com" target="_blank" rel="noopener noreferrer">Bessi Labs</a>
-    <span aria-hidden="true">·</span>
-    <a href="https://github.com/alessandrobessi/" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <span aria-hidden="true">·</span>
-    <a href="https://www.linkedin.com/in/alessandrobessi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <span aria-hidden="true">·</span>
-    <a href="https://scholar.google.com/citations?user=4QiUu3AAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
+  <nav class="hero__links" aria-label="Primary links">
+    <ul role="list">
+      {links.map(({ label, href }) => (
+        <li>
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            <span class="hero__links-dot" aria-hidden="true"></span>{label}
+          </a>
+        </li>
+      ))}
+    </ul>
   </nav>
 </section>
 
 <style>
   .hero {
-    padding-top: 3rem;
-    margin-bottom: 5rem;
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--border);
   }
 
-  h1 {
-    margin-bottom: 1.75rem;
+  .hero__name {
+    margin-bottom: var(--space-md);
   }
 
-  .tagline {
+  .hero__tagline {
     font-size: 1.125rem;
     font-weight: 400;
-    font-style: italic;
-    margin-bottom: 1rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
     line-height: 1.55;
+    max-width: 55ch;
   }
 
-  .description {
-    color: var(--muted);
-    margin-bottom: 2.5rem;
+  .hero__description {
+    margin-bottom: var(--space-md);
+    max-width: 60ch;
   }
 
-  .links {
+  .hero__links ul {
+    list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem 0.6rem;
-    align-items: center;
-    font-size: 0.875rem;
+    gap: var(--space-md);
+    padding: var(--space-md) 0 0;
+    margin: 0;
+    border-top: 1px solid var(--border-light);
   }
 
-  .links span {
-    color: var(--border);
-    user-select: none;
+  .hero__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .hero__links a:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .hero__links-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 2px;
+    background-color: var(--accent);
+    display: inline-block;
   }
 </style>

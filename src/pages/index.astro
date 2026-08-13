@@ -5,29 +5,14 @@ import Bio from '../components/Bio.astro';
 import FocusAreas from '../components/FocusAreas.astro';
 import BessiLabsCallout from '../components/BessiLabsCallout.astro';
 import Contact from '../components/Contact.astro';
-
-const year = new Date().getFullYear();
 ---
 
 <BaseLayout>
-  <main>
-    <Hero />
-    <hr class="divider" />
+  <Hero />
+  <div class="container">
     <Bio />
     <FocusAreas />
     <BessiLabsCallout />
-    <hr class="divider" />
     <Contact />
-  </main>
-  <footer>
-    <p>© {year} Alessandro Bessi</p>
-  </footer>
+  </div>
 </BaseLayout>
-
-<style>
-  .divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 4rem 0;
-  }
-</style>
