@@ -1,0 +1,55 @@
+---
+import { links, publications, education } from '../data/site';
+---
+
+<section id="research" class="section" aria-labelledby="research-title">
+  <div class="container">
+    <h2 id="research-title" class="section__title">Scientific background</h2>
+    <div class="prose">
+      <p>
+        I have a background in economics, statistics and computational social science. My doctoral
+        and postdoctoral research investigated information diffusion, misinformation and the behavior
+        of online social networks. I use the same quantitative methods to study software systems.
+      </p>
+      <p class="research__action"><a href={links.scholar} rel="noopener">View Google Scholar</a></p>
+    </div>
+
+    <h3 class="subhead">Selected publications</h3>
+    <ol class="pubs prose" role="list">
+      {publications.map((p) => (
+        <li>
+          <a href={p.href} rel="noopener" class="pub__title">{p.title}</a>
+          <p class="small muted">{p.authors}</p>
+          <p class="small muted"><cite>{p.venue}</cite>, {p.year}</p>
+        </li>
+      ))}
+    </ol>
+
+    <h3 class="subhead">Education</h3>
+    <ul class="edu prose" role="list">
+      {education.map((e) => (
+        <li>
+          <p>{e.degree}</p>
+          <p class="small muted">{e.institution} · {e.period}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .research__action { margin-top: var(--space-3); }
+
+  .subhead { margin-block: var(--space-6) var(--space-3); }
+
+  .pubs, .edu {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pub__title { font-weight: 600; }
+  .pubs .small:first-of-type { margin-top: var(--space-1); }
+  cite { font-style: italic; }
+</style>

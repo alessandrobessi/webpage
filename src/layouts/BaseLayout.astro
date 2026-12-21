@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { links } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
@@ -9,12 +10,21 @@ interface Props {
 }
 
 const {
-  title = 'Alessandro Bessi — AI, Infrastructure, and Complex Systems',
-  description = 'Alessandro Bessi is a data scientist and AI engineer working across machine learning, infrastructure, and human decision-making.',
+  title = 'Alessandro Bessi, PhD — Systems Engineering & Performance',
+  description = 'Researcher and engineer working on distributed software systems, performance, reliability and infrastructure. Professional experience, research and independent engineering work.',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.svg', Astro.site);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Alessandro Bessi',
+  honorificSuffix: 'PhD',
+  url: links.site,
+  sameAs: [links.github, links.linkedin, links.scholar, links.lab],
+};
 ---
 
 <!doctype html>
@@ -23,12 +33,15 @@ const ogImage = new URL('/og-image.svg', Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#FAFAF8" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Alessandro Bessi" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -40,10 +53,12 @@ const ogImage = new URL('/og-image.svg', Astro.site);
     <meta name="twitter:image" content={ogImage} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <Header />
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />

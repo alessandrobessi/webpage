@@ -1,82 +1,48 @@
 ---
-const year = new Date().getFullYear();
+import { externalLinks } from '../data/site';
 ---
 
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <div class="site-footer__left">
-      <span class="site-footer__name">Alessandro Bessi</span>
-      <span class="site-footer__tagline">AI, infrastructure, and human decision-making</span>
-    </div>
-    <nav class="site-footer__links" aria-label="External links">
-      <a href="https://bessilabs.com" target="_blank" rel="noopener noreferrer">Bessi Labs</a>
-      <a href="https://github.com/alessandrobessi/" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/alessandrobessi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://scholar.google.com/citations?user=4QiUu3AAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
+  <div class="container site-footer__inner small">
+    <span class="site-footer__name">Alessandro Bessi</span>
+    <nav aria-label="External profiles">
+      <ul class="site-footer__links" role="list">
+        {externalLinks.map(({ label, href }) => <li><a href={href} rel="noopener">{label}</a></li>)}
+      </ul>
     </nav>
-  </div>
-  <div class="container site-footer__copy">
-    <span class="mono muted">&copy; {year} Alessandro Bessi</span>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--border);
-    padding: var(--space-lg) 0 var(--space-md);
-    margin-top: var(--space-xl);
+    border-top: var(--border-width) solid var(--border);
+    padding-block: var(--space-5);
+    color: var(--muted);
   }
 
   .site-footer__inner {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: var(--space-md);
-    flex-wrap: wrap;
-    margin-bottom: var(--space-md);
-  }
-
-  .site-footer__left {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .site-footer__name {
-    font-family: var(--font-heading);
-    font-size: 1.05rem;
-    font-weight: 700;
-  }
-
-  .site-footer__tagline {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--faint);
-    max-width: 40ch;
-  }
-
-  .site-footer__links {
-    display: flex;
-    gap: var(--space-md);
     flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .site-footer__name { color: var(--text); font-weight: 600; }
+
+  .site-footer__links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
   }
 
   .site-footer__links a {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 0.03em;
   }
-
-  .site-footer__links a:hover {
-    color: var(--text);
-  }
-
-  .site-footer__copy {
-    padding-top: var(--space-md);
-    border-top: 1px solid var(--border-light);
-    font-size: 0.8rem;
-  }
+  .site-footer__links a:hover { color: var(--accent-hover); }
 </style>
