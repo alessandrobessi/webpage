@@ -4,36 +4,53 @@ import { links, labWorks } from '../data/site';
 
 <section id="lab" class="section" aria-labelledby="lab-title">
   <span id="labs" aria-hidden="true"></span>
-  <div class="container">
-    <h2 id="lab-title" class="section__title">Bessi Labs</h2>
-    <div class="prose">
-      <p>
-        My independent engineering laboratory. I study systems programming, distributed systems, data
-        infrastructure and software performance through implementations, controlled experiments and
-        technical reports.
-      </p>
-      <p class="lab__action"><a href={links.lab} rel="noopener">Visit Bessi Labs</a></p>
-    </div>
-
-    <h3 class="subhead">Selected public work</h3>
-    <ul class="lab-works prose" role="list">
+  <h2 id="lab-title">Bessi Labs</h2>
+  <div class="callout">
+    <span class="label callout__label">The laboratory</span>
+    <p class="callout__text muted">
+      My independent engineering laboratory. I study systems programming, distributed systems, data
+      infrastructure and software performance through implementations, controlled experiments and
+      technical reports.
+    </p>
+    <ul class="callout__works" role="list" aria-label="Selected public work">
       {labWorks.map((w) => (
-        <li>
-          <a href={w.href} rel="noopener">{w.title}</a>
-          <span class="muted"> — {w.description}</span>
-        </li>
+        <li><a href={w.href} rel="noopener">{w.title}</a> <span class="muted">— {w.description}</span></li>
       ))}
     </ul>
+    <a href={links.lab} rel="noopener" class="arrow-link">Visit Bessi Labs →</a>
   </div>
 </section>
 
 <style>
-  .lab__action { margin-top: var(--space-3); }
-  .subhead { margin-block: var(--space-5) var(--space-3); }
-  .lab-works {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--space-2);
+  .callout {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    background-color: var(--bg-alt);
+  }
+
+  .callout::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 28px 28px 0;
+    border-color: transparent var(--accent) transparent transparent;
+  }
+
+  .callout__label { margin-bottom: var(--space-sm); }
+  .callout__text { margin-bottom: var(--space-md); }
+
+  .callout__works {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: var(--space-md);
+    font-size: 1rem;
   }
 </style>

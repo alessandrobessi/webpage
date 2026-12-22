@@ -2,45 +2,87 @@
 import { links, topics } from '../data/site';
 ---
 
-<section id="home" class="hero" aria-labelledby="hero-title">
+<section id="home" class="hero container" aria-labelledby="hero-title">
   <span id="about" aria-hidden="true"></span>
-  <div class="container">
-    <h1 id="hero-title">Alessandro Bessi, PhD</h1>
-    <p class="hero__role">Researcher &amp; Systems Engineer</p>
-    <div class="hero__summary prose">
-      <p>I design and build software systems, with a focus on performance, scalability and reliability.</p>
-      <p>My work combines quantitative research, enterprise software and systems engineering.</p>
-    </div>
-    <ul class="topics small hero__topics" role="list" aria-label="Technical topics">
-      {topics.map((t) => <li>{t}</li>)}
+  <h1 id="hero-title" class="hero__name">Alessandro Bessi, PhD</h1>
+  <p class="hero__tagline">Researcher &amp; Systems Engineer</p>
+  <p class="hero__description muted">
+    I design and build software systems, with a focus on performance, scalability and reliability.
+    My work combines quantitative research, enterprise software and systems engineering.
+  </p>
+  <ul class="tags hero__topics" role="list" aria-label="Technical topics">
+    {topics.map((t) => <li>{t}</li>)}
+  </ul>
+  <nav class="hero__links" aria-label="Primary links">
+    <ul role="list">
+      <li><a href="#experience"><span class="hero__links-dot" aria-hidden="true"></span>View experience</a></li>
+      <li><a href={links.lab} rel="noopener"><span class="hero__links-dot" aria-hidden="true"></span>Explore Bessi Labs</a></li>
     </ul>
-    <div class="actions">
-      <a class="button button--primary" href="#experience">View experience</a>
-      <a class="button button--secondary" href={links.lab} rel="noopener">Explore Bessi Labs</a>
-    </div>
-  </div>
+  </nav>
 </section>
 
 <style>
-  .hero { padding-block: var(--space-7); }
-
-  .hero__role {
-    margin-top: var(--space-3);
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--accent);
+  .hero {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--border);
   }
 
-  .hero__summary {
-    margin-top: var(--space-4);
-    display: grid;
-    gap: var(--space-2);
+  .hero__name {
+    margin-bottom: var(--space-md);
   }
 
-  .hero__topics { margin-block: var(--space-4) var(--space-5); }
+  .hero__tagline {
+    font-size: 1.125rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.55;
+    max-width: 55ch;
+  }
 
-  @media (max-width: 720px) {
-    .hero { padding-block: var(--space-6); }
+  .hero__description {
+    margin-bottom: var(--space-md);
+    max-width: 60ch;
+  }
+
+  .hero__topics {
+    margin-bottom: var(--space-md);
+  }
+
+  .hero__links ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    padding: var(--space-md) 0 0;
+    margin: 0;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .hero__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .hero__links a:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .hero__links-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 2px;
+    background-color: var(--accent);
+    display: inline-block;
   }
 </style>

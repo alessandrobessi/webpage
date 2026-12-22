@@ -2,32 +2,29 @@
 import { work } from '../data/site';
 ---
 
-<section id="work" class="section" aria-labelledby="work-title">
+<section id="work" class="section section--first" aria-labelledby="work-title">
   <span id="focus" aria-hidden="true"></span>
-  <div class="container">
-    <h2 id="work-title" class="section__title">Selected engineering work</h2>
-    <div class="work-grid">
-      {work.map((item) => (
-        <article class="card">
-          <h3>{item.title}</h3>
-          <p class="small muted work__role">{item.role}</p>
-          <p class="work__desc">{item.description}</p>
-          <ul class="topics small" role="list" aria-label="Topics">
-            {item.topics.map((t) => <li>{t}</li>)}
-          </ul>
-        </article>
-      ))}
-    </div>
+  <h2 id="work-title">Selected engineering work</h2>
+  <div class="work">
+    {work.map((item) => (
+      <article class="card">
+        <span class="label">{item.role}</span>
+        <h3 class="work__title">{item.title}</h3>
+        <p class="work__desc muted">{item.description}</p>
+        <ul class="tags" role="list" aria-label="Topics">
+          {item.topics.map((t) => <li>{t}</li>)}
+        </ul>
+      </article>
+    ))}
   </div>
 </section>
 
 <style>
-  .work-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-    gap: var(--space-4);
+  .work {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
   }
-  .card { display: flex; flex-direction: column; }
-  .work__role { margin-top: var(--space-1); }
-  .work__desc { margin-block: var(--space-3); flex: 1; }
+  .work__title { margin: var(--space-xs) 0 var(--space-sm); }
+  .work__desc { margin-bottom: var(--space-sm); }
 </style>
